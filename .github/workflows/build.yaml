@@ -76,7 +76,7 @@ jobs:
           cp "EnableLoopback.exe" "$package/EnableLoopback.exe"
           cp SlimClash.exe "$package/"
           cp output.yaml "$package/.clash/config.yaml"
-          cp -a dashboard/. "$package/.clash/dashboard/"
+          cp -a dashboard/*/. "$package/.clash/dashboard/"
           cp -a geo_download/. "$package/.clash/"
           cp -a ruleset_download/ruleset/. "$package/.clash/ruleset/"
           cd dist
@@ -95,7 +95,7 @@ jobs:
             > SlimClash version ${{ steps.version.outputs.value }} with Mihomo ${{ steps.mihomo.outputs.tag }}.
             ## Related Links
               - [Mihomo Release](https://github.com/MetaCubeX/mihomo/releases/latest)
-              - Dashboard - [Zashboard](https://github.com/Zephyruso/zashboard)
+              - Dashboard - [Yacd-meta](https://github.com/MetaCubeX/Yacd-meta)
               - Dashboard - [MetaCubeX](https://github.com/MetaCubeX/metacubexd)
           files: |
             dist/SlimClash-${{ steps.version.outputs.value }}.zip

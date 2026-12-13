@@ -22,25 +22,34 @@ proxy-providers:
   #  <<: *Proxy_providers
   #  override:
   #    additional-prefix: '🟠 '
+  
+  #s3:
+  #  url: ''
+  #  path: ./proxy_provider/s3.yaml
+  #  <<: *Proxy_providers
+  #  override:
+  #    additional-prefix: '🔰 '
 ##############################################
 proxies:
   - { name: DEFAULT, type: direct, udp: true }
 
 proxy-groups:
-  - { name: PROXY, type: select, proxies: [HK, JP, TW, US, EA, XX, URLTest] }
-  - { name: AI, type: select, proxies: [US, JP, EA, XX, TW, HK, PROXY] }
+  - { name: PROXY, type: select, proxies: [HK, JP, TW, US, EA, SP, XX, URLTest] }
+  - { name: AI, type: select, proxies: [US, JP, EA, SP, XX, TW, HK, PROXY] }
   - { name: HK, <<: *Sub_all, filter: "(?i)(🇭🇰|港|HK|hong)", exclude-filter: "美|日|台" }
   - { name: JP, <<: *Sub_all, filter: "(?i)(🇯🇵|日|JP|japan|tokyo|osaka)", url: "https://danbooru.donmai.us/up", tolerance: 20, interval: 600, lazy: true, timeout: 5000 }
   - { name: US, <<: *Sub_all, filter: "(?i)(🇺🇸|美|USA?|united\\s?states|洛杉矶|达拉斯|西雅图)" }
   - { name: TW, <<: *Sub_all, filter: "(?i)(🇹🇼|台|臺|TW|taiwan)" }
   - { name: EA, <<: *Sub_all, filter: "(?i)(🇸🇬|新|SG|singapore|🇰🇷|韩|KR|korea)" }
+  - { name: SP, <<: *Sub_all, filter: "^🔰 " }
   - { name: XX, <<: *Sub_all, exclude-filter: "(?i)(🇭🇰|🇯🇵|🇺🇸|🇹🇼|🇸🇬|🇰🇷|港|日|美|台|新|韩|HK|JP|USA?|TW|KR|DEFAULT)" }
   - { name: URLTest, <<: *Sub_main, type: url-test, url: "https://www.gstatic.com/generate_204", tolerance: 20, interval: 600, max-failed-times: 1, hidden: true, lazy: true }
-  - { name: RESTRICT, type: select, proxies: [US, JP, EA, XX, TW, HK, PROXY] }
+  - { name: SPECIAL, type: select, proxies: [SP, PROXY, HK, JP, TW, US, EA, XX, DIRECT] }
+  - { name: RESTRICT, type: select, proxies: [US, JP, EA, SP, XX, TW, HK, PROXY] }
   - { name: DENIED, type: select, proxies: [REJECT, REJECT-DROP, PASS, DIRECT, PROXY] }
   - { name: SpeedTest, type: select, proxies: [PASS, DIRECT, PROXY] }
   - { name: FINAL, type: select, proxies: [DIRECT, PROXY] }
-  - { name: GLOBAL, type: select, proxies: [PROXY, HK, JP, TW, US, EA, XX, URLTest, AI, RESTRICT, DENIED, SpeedTest, FINAL, DIRECT] }
+  - { name: GLOBAL, type: select, proxies: [PROXY, HK, JP, TW, US, EA, SP, XX, URLTest, AI, RESTRICT, DENIED, SpeedTest, FINAL, DIRECT] }
 ##############################################
 rule-providers:
   ADBlock:
@@ -62,8 +71,8 @@ tcp-concurrent: true
 # https://github.com/MetaCubeX/ClashMetaForAndroid/blob/251a013b18f16c1077fcbad9dd7c855d8e1e97f4/core/src/main/golang/native/config/process.go#L44
 external-controller: 127.0.0.1:9090
 external-ui: ./dashboard
-external-ui-url: https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip
-# external-ui-url: "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip"
+external-ui-url: https://github.com/MetaCubeX/Yacd-meta/archive/refs/heads/gh-pages.zip
+# external-ui-url: https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip
 profile:
   store-selected: true
   store-fake-ip: true
